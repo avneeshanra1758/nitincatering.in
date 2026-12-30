@@ -1,0 +1,29 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # If project is in a subfolder (e.g. /catring), keep RewriteBase matching that folder.
+  # On live domain root, change to: RewriteBase /
+  RewriteBase /catring/
+
+  # Force correct PHP handling if server mis-detects type
+  <FilesMatch "\.php$">
+    SetHandler application/x-httpd-php
+  </FilesMatch>
+</IfModule>
+
+# Prevent raw PHP/HTML source from being served as plain text
+AddType application/x-httpd-php .php
+AddDefaultCharset UTF-8
+
+# Cache static assets for faster live load
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
